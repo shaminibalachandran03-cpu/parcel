@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/parcels.test.js
+      - run: bash scripts/check-assets.sh
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
         with:
           terraform_version: 1.17.2
@@ -26,3 +27,22 @@ jobs:
         working-directory: infra
       - run: terraform validate
         working-directory: infra
+
+  package:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Stamp, zip and checksum
+        run: |
+          BUILD="${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}"
+          mkdir -p stage dist
+          cp -r site/. stage/
+          jq --arg b "$BUILD" '. + {build: $b}' site/version.json > stage/version.json
+          (cd stage && zip -r "../dist/parcelpoint-$BUILD.zip" .)
+          (cd dist && sha256sum *.zip > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parcelpoint-site
+          path: dist/
+          if-no-files-found: error
