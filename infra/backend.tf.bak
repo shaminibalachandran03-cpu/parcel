@@ -1,8 +1,0 @@
-cat > infra/backend.tf <<'EOF'
-terraform {
-  backend "azurerm" {
-    use_azuread_auth = true
-    use_oidc         = true
-  }
-}
-EOF
