@@ -51,13 +51,13 @@ variable "subnet_address_prefix" {
   default     = ["10.20.1.0/24"]
 }
 
-variable "tags" {
-  description = "Azure resource tags"
-  type        = map(string)
 
-  default = {
-    project     = "ParcelPoint"
-    team        = "Shamini"
-    environment = "training"
-  }
+variable "team" {
+  type    = string
+  default = "shamini"
+}
+
+variable "environment" {
+  type    = string
+  default = "training"
 }
