@@ -1,0 +1,13 @@
+resource_group_name = "RG-Birlasoft22"
+
+location = "centralindia"
+
+vm_size = "Standard_B2ls_v2"
+
+managed_identity_id = "/subscriptions/44d80e79-9051-4a78-b819-ed7e1db15997/resourceGroups/RG-Birlasoft22/providers/Microsoft.ManagedIdentity/userAssignedIdentities/Parcelpoint-Shamini"
+
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKawxz1ykYu3p1se0C7BSJ4AlaAdOhDHVbxyGFGjKWSI root@WD103178166116platinumcloudPcFHhP9yYf"
+
+allowed_ssh_cidrs = [
+  "103.178.166.116/32"
+]
