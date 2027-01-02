@@ -67,6 +67,10 @@ resource "azurerm_network_interface" "parcel_nic" {
 }
 
 resource "azurerm_linux_virtual_machine" "parcel_vm" {
+  lifecycle {
+    ignore_changes = [custom_data]
+  }
+
   name                = var.vm_name
   resource_group_name = data.azurerm_resource_group.team.name
   location            = var.location
